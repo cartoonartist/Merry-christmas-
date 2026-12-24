@@ -1,1 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merry Christmas 🎄</title>
+<link rel="icon" href="assets/images/favicon.png">
+<meta property="og:image" content="assets/images/og-cover.png">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Mountains+of+Christmas:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
 
+<!-- ===== AUDIO ===== -->
+<audio id="bgm" src="assets/audio/bgm.mp3" loop preload="auto"></audio>
+<audio id="santaJingle" src="assets/audio/santa_jingle.mp3" loop preload="auto"></audio>
+<audio id="santaLine" src="assets/audio/santa_ho-ho-ho-ho.mp3" preload="auto"></audio>
+<audio id="sfx" preload="auto"></audio>
+<audio id="heroSting" preload="auto"></audio>
+
+<!-- ===== BACKGROUND CANVASES ===== -->
+<canvas id="starsCanvas"></canvas>
+<canvas id="snowCanvas"></canvas>
+<div class="vignette"></div>
+
+<!-- ===== CHROME ===== -->
+<button id="muteBtn" aria-label="Toggle sound">🔊</button>
+<div id="progress"><span id="progressFill"></span></div>
+
+<!-- ===== SCENE 1 — NAME ===== -->
+<section class="scene active" id="scene1">
+  <div class="card">
+    <h1>What should Santa call you?</h1>
+    <input id="nameInput" type="text" placeholder="Your name" autocomplete="off" maxlength="20">
+    <button id="nameSubmit">Enter</button>
+  </div>
+  <div id="giftZoom">
+    <div class="zoom-gift">
+      <div class="zoom-gift-box">
+        <div class="zoom-ribbon-v"></div>
+        <div class="zoom-ribbon-h"></div>
+      </div>
+      <div class="wish-tag"><span id="tagName">Your Name</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SCENE 2 — WISH ===== -->
+<section class="scene" id="scene2">
+  <div class="card">
+    <h1>What do you wish for<br><em>before this year ends?</em></h1>
+    <textarea id="wishInput" placeholder="Tell Santa your heart's desire..." maxlength="200"></textarea>
+    <button id="wishSubmit">Send to Santa ✨</button>
+  </div>
+</section>
+
+<!-- ===== SCENE 3 — TREE ===== -->
+<section class="scene" id="scene3">
+  <div class="decorate-wrap">
+    <aside class="palette" id="treePalette">
+      <h3>🎄 Tree Style</h3>
+      <div class="tree-types" id="treeTypes">
+        <button data-treetype="classic" class="tt-btn active">Classic</button>
+        <button data-treetype="frosted" class="tt-btn">Frosted</button>
+        <button data-treetype="slim" class="tt-btn">Slim</button>
+        <button data-treetype="flocked" class="tt-btn">Flocked</button>
+      </div>
+      <h3>🎁 Ornaments</h3>
+      <div class="palette-grid" id="ornamentGrid"></div>
+      <h3>💡 Lights</h3>
+      <div class="palette-grid" id="lightGrid"></div>
+      <h3>⭐ Topper</h3>
+      <div class="palette-grid" id="topperGrid"></div>
+      <h3>✨ Garlands</h3>
+      <div class="palette-grid" id="garlandGrid"></div>
+    </aside>
+    <div class="stage">
+      <div class="drop-area tree-canvas" id="treeCanvas" data-type="tree">
+        <svg class="tree-svg" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid meet" id="treeSvg">
+          <polygon points="200,20 300,180 100,180"/>
+          <polygon points="200,100 340,300 60,300"/>
+          <polygon points="200,180 380,420 20,420"/>
+          <rect class="trunk" x="180" y="420" width="40" height="60"/>
+        </svg>
+      </div>
+      <div class="stage-controls">
+        <button id="treeUndo">↶ Undo</button>
+        <button id="treeClear">🗑 Clear</button>
+        <button id="treeDone" class="primary">Done →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SCENE 4 — SNOWMAN ===== -->
+<section class="scene" id="scene4">
+  <div class="decorate-wrap">
+    <aside class="palette" id="snowPalette">
+      <h3>❄️ Snow Style</h3>
+      <div class="tree-types" id="snowTypes">
+        <button data-snowtype="classic" class="tt-btn active">3-Ball</button>
+        <button data-snowtype="slim" class="tt-btn">2-Ball</button>
+        <button data-snowtype="tall" class="tt-btn">4-Ball</button>
+      </div>
+      <div class="tree-types" id="snowTextures">
+        <button data-texture="soft" class="tt-btn active">Soft</button>
+        <button data-texture="icy" class="tt-btn">Icy</button>
+        <button data-texture="chunky" class="tt-btn">Chunky</button>
+      </div>
+      <h3>🎩 Hats</h3>
+      <div class="palette-grid" id="hatGrid"></div>
+      <h3>🧣 Scarves</h3>
+      <div class="palette-grid" id="scarfGrid"></div>
+      <h3>🧤 Gloves</h3>
+      <div class="palette-grid" id="gloveGrid"></div>
+      <h3>👀 Face</h3>
+      <div class="palette-grid" id="faceGrid"></div>
+      <h3>🛠 Accessories</h3>
+      <div class="palette-grid" id="accGrid"></div>
+    </aside>
+    <div class="stage">
+      <div class="drop-area snowman-canvas" id="snowmanCanvas" data-type="snowman">
+        <svg class="snowman-svg" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid meet" id="snowmanSvg">
+          <circle class="ball ball-1" cx="150" cy="80" r="50"/>
+          <circle class="ball ball-2" cx="150" cy="200" r="80"/>
+          <circle class="ball ball-3" cx="150" cy="330" r="100"/>
+        </svg>
+      </div>
+      <div class="stage-controls">
+        <button id="snowUndo">↶ Undo</button>
+        <button id="snowClear">🗑 Clear</button>
+        <button id="snowDone" class="primary">Finish →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SCENE 5a — ANTARCTIC ===== -->
+<section class="scene" id="scene5a">
+  <div class="antarctic">
+    <div class="sky-grad"></div>
+    <div class="aurora"></div>
+    <div class="moon"></div>
+    <div class="icebergs"></div>
+    <div class="ground"></div>
+    <div class="santa-flight" id="santaFlight">
+      <svg viewBox="0 0 420 200" class="santa-svg">
+        <!-- Sparkle trail -->
+        <g class="trail">
+          <circle cx="40" cy="130" r="3" fill="#fff8b0" opacity="0.9"/>
+          <circle cx="60" cy="120" r="2" fill="#fff8b0" opacity="0.7"/>
+          <circle cx="80" cy="135" r="2.5" fill="#fff8b0" opacity="0.6"/>
+          <circle cx="100" cy="125" r="2" fill="#fff8b0" opacity="0.5"/>
+        </g>
+        <!-- Sleigh body -->
+        <g class="sleigh">
+          <path d="M240,140 Q250,100 310,100 L360,100 Q380,100 380,120 L380,140 Z" fill="#c0392b" stroke="#7a1f16" stroke-width="2"/>
+          <path d="M238,140 Q220,160 220,180 Q220,195 245,195 L385,195 Q395,195 395,180 L385,140" fill="none" stroke="#8b6914" stroke-width="5" stroke-linecap="round"/>
+          <rect x="245" y="95" width="90" height="10" fill="#f1c40f" rx="3"/>
+          <!-- Santa -->
+          <circle cx="300" cy="70" r="14" fill="#f5cba7"/>
+          <path d="M286,66 Q300,40 314,66 Z" fill="#e74c3c"/>
+          <circle cx="314" cy="66" r="4" fill="white"/>
+          <rect x="288" y="80" width="24" height="20" fill="#e74c3c" rx="3"/>
+          <rect x="288" y="80" width="24" height="5" fill="white"/>
+          <!-- Gift sack -->
+          <ellipse cx="335" cy="105" rx="18" ry="14" fill="#8b4513"/>
+          <text x="335" y="110" text-anchor="middle" font-size="14" fill="#f1c40f">★</text>
+        </g>
+        <!-- Reindeer 1 -->
+        <g class="deer deer-1">
+          <ellipse cx="150" cy="125" rx="35" ry="20" fill="#8b5a2b"/>
+          <ellipse cx="120" cy="115" rx="18" ry="14" fill="#8b5a2b"/>
+          <path d="M110,105 Q105,90 112,85 M120,105 Q118,88 126,84" stroke="#654321" stroke-width="3" fill="none"/>
+          <circle cx="112" cy="112" r="2" fill="#000"/>
+          <path d="M155,140 L150,170 M180,140 L185,170 M140,140 L135,170 M165,140 L170,170" stroke="#8b5a2b" stroke-width="4" stroke-linecap="round"/>
+          <line x1="185" y1="110" x2="240" y2="115" stroke="#654321" stroke-width="2"/>
+        </g>
+        <!-- Reindeer 2 -->
+        <g class="deer deer-2">
+          <ellipse cx="200" cy="118" rx="32" ry="18" fill="#a0522d"/>
+          <ellipse cx="172" cy="108" rx="16" ry="12" fill="#a0522d"/>
+          <path d="M164,98 Q160,84 166,80 M172,98 Q170,82 178,78" stroke="#654321" stroke-width="3" fill="none"/>
+          <circle cx="166" cy="105" r="2" fill="#000"/>
+          <path d="M205,132 L200,158 M228,132 L232,158 M192,132 L188,158 M215,132 L218,158" stroke="#a0522d" stroke-width="4" stroke-linecap="round"/>
+          <line x1="228" y1="105" x2="240" y2="115" stroke="#654321" stroke-width="2"/>
+        </g>
+      </svg>
+    </div>
+    <div class="santa-caption" id="santaCaption">
+      <span id="santaGreeting">Ho Ho Ho! Merry Christmas!</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SCENE 5b — ZOOMED COMPOSITION ===== -->
+<section class="scene" id="scene5b">
+  <div class="composition">
+    <div class="comp-tree drop-area view-only" id="compTree" data-type="view">
+      <svg class="tree-svg" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid meet">
+        <polygon points="200,20 300,180 100,180"/>
+        <polygon points="200,100 340,300 60,300"/>
+        <polygon points="200,180 380,420 20,420"/>
+        <rect class="trunk" x="180" y="420" width="40" height="60"/>
+      </svg>
+    </div>
+    <div class="comp-snowman drop-area view-only" id="compSnowman" data-type="view">
+      <svg class="snowman-svg" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid meet">
+        <circle class="ball ball-1" cx="150" cy="80" r="50"/>
+        <circle class="ball ball-2" cx="150" cy="200" r="80"/>
+        <circle class="ball ball-3" cx="150" cy="330" r="100"/>
+      </svg>
+      <div class="thumbs-up" id="thumbsUp">👍</div>
+    </div>
+    <div class="comp-gift" id="compGift">
+      <div class="comp-gift-box">
+        <div class="comp-ribbon-v"></div>
+        <div class="comp-ribbon-h"></div>
+      </div>
+    </div>
+    <div class="comp-caption" id="compCaption">You did it! Now open your gift.</div>
+  </div>
+</section>
+
+<!-- ===== SCENE 6 — GIFT UNWRAP ===== -->
+<section class="scene" id="scene6">
+  <div class="gift-stage">
+    <h2 class="gift-title">Your Gift</h2>
+    <div class="main-gift" id="mainGift">
+      <div class="gift-lid" id="giftLid">
+        <div class="lid-ribbon-v"></div>
+        <div class="lid-ribbon-h"></div>
+        <div class="lid-bow"></div>
+      </div>
+      <div class="gift-body">
+        <div class="body-ribbon-v"></div>
+      </div>
+      <div class="gift-reveal" id="giftReveal"></div>
+    </div>
+    <p class="gift-hint" id="mainHint">Click or drag the ribbon to open</p>
+
+    <div class="dev-gift-section" id="devGiftSection" style="display:none">
+      <h3>🎁 A Gift from the Developers</h3>
+      <div class="cube-wrap" id="cubeWrap">
+        <div class="gift-cube" id="giftCube">
+          <div class="face top"></div>
+          <div class="face bottom"></div>
+          <div class="face front"></div>
+          <div class="face back"></div>
+          <div class="face left"></div>
+          <div class="face right"></div>
+        </div>
+        <div class="cube-ribbon" id="cubeRibbon">➜ Slide me ➜</div>
+        <div class="cube-reveal" id="cubeReveal"></div>
+      </div>
+      <p class="gift-hint">Slide the ribbon to unwrap</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SCENE R — RITIKA LOG ===== -->
+<section class="scene" id="sceneR">
+  <div class="ritika-panel">
+    <h2>📖 Designs & Wishes Log</h2>
+    <p class="ritika-sub">Everyone who visited before you</p>
+    <div class="log-list" id="logList"></div>
+    <button id="ritikaContinue" class="primary">Continue →</button>
+  </div>
+</section>
+
+<script src="js/audio.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
