@@ -1,274 +1,330 @@
-<!DOCTYPE html>
+
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Merry Christmas 🎄</title>
-<link rel="icon" href="assets/images/favicon.png">
-<meta property="og:image" content="assets/images/og-cover.png">
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Mountains+of+Christmas:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#071326">
+  <meta name="description" content="A little Christmas adventure with Santa.">
+  <title>A Christmas Wish</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <div id="snow-layer" aria-hidden="true"></div>
 
-<!-- ===== AUDIO ===== -->
-<audio id="bgm" src="assets/audio/bgm.mp3" loop preload="auto"></audio>
-<audio id="santaJingle" src="assets/audio/santa_jingle.mp3" loop preload="auto"></audio>
-<audio id="santaLine" src="assets/audio/santa_ho-ho-ho-ho.mp3" preload="auto"></audio>
-<audio id="sfx" preload="auto"></audio>
-<audio id="heroSting" preload="auto"></audio>
-
-<!-- ===== BACKGROUND CANVASES ===== -->
-<canvas id="starsCanvas"></canvas>
-<canvas id="snowCanvas"></canvas>
-<div class="vignette"></div>
-
-<!-- ===== CHROME ===== -->
-<button id="muteBtn" aria-label="Toggle sound">🔊</button>
-<div id="progress"><span id="progressFill"></span></div>
-
-<!-- ===== SCENE 1 — NAME ===== -->
-<section class="scene active" id="scene1">
-  <div class="card">
-    <h1>What should Santa call you?</h1>
-    <input id="nameInput" type="text" placeholder="Your name" autocomplete="off" maxlength="20">
-    <button id="nameSubmit">Enter</button>
+  <div id="splash" class="splash">
+    <div class="splash-stars">✦　✧　✦　✧　✦</div>
+    <div class="splash-mark">🎄</div>
+    <p class="eyebrow">A LITTLE CHRISTMAS ADVENTURE</p>
+    <h1>Make a wish.<br><em>Meet the magic.</em></h1>
+    <button id="start-btn" class="primary huge">🎄 Click to Start 🎄</button>
+    <p class="tiny muted">Turn your sound on for the full experience</p>
   </div>
-  <div id="giftZoom">
-    <div class="zoom-gift">
-      <div class="zoom-gift-box">
-        <div class="zoom-ribbon-v"></div>
-        <div class="zoom-ribbon-h"></div>
-      </div>
-      <div class="wish-tag"><span id="tagName">Your Name</span></div>
-    </div>
-  </div>
-</section>
 
-<!-- ===== SCENE 2 — WISH ===== -->
-<section class="scene" id="scene2">
-  <div class="card">
-    <h1>What do you wish for<br><em>before this year ends?</em></h1>
-    <textarea id="wishInput" placeholder="Tell Santa your heart's desire..." maxlength="200"></textarea>
-    <button id="wishSubmit">Send to Santa ✨</button>
-  </div>
-</section>
+  <header class="topbar">
+    <div class="brand">✦ <span>Christmas Eve</span></div>
+    <div class="top-actions">
+      <button id="log-btn" class="icon-btn" title="Visitor wishes">📜 <span class="desktop-only">Wish log</span></button>
+      <button id="mute-btn" class="icon-btn" aria-label="Toggle sound">🔊</button>
+    </div>
+  </header>
 
-<!-- ===== SCENE 3 — TREE ===== -->
-<section class="scene" id="scene3">
-  <div class="decorate-wrap">
-    <aside class="palette" id="treePalette">
-      <h3>🎄 Tree Style</h3>
-      <div class="tree-types" id="treeTypes">
-        <button data-treetype="classic" class="tt-btn active">Classic</button>
-        <button data-treetype="frosted" class="tt-btn">Frosted</button>
-        <button data-treetype="slim" class="tt-btn">Slim</button>
-        <button data-treetype="flocked" class="tt-btn">Flocked</button>
-      </div>
-      <h3>🎁 Ornaments</h3>
-      <div class="palette-grid" id="ornamentGrid"></div>
-      <h3>💡 Lights</h3>
-      <div class="palette-grid" id="lightGrid"></div>
-      <h3>⭐ Topper</h3>
-      <div class="palette-grid" id="topperGrid"></div>
-      <h3>✨ Garlands</h3>
-      <div class="palette-grid" id="garlandGrid"></div>
-    </aside>
-    <div class="stage">
-      <div class="drop-area tree-canvas" id="treeCanvas" data-type="tree">
-        <svg class="tree-svg" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid meet" id="treeSvg">
-          <polygon points="200,20 300,180 100,180"/>
-          <polygon points="200,100 340,300 60,300"/>
-          <polygon points="200,180 380,420 20,420"/>
-          <rect class="trunk" x="180" y="420" width="40" height="60"/>
-        </svg>
-      </div>
-      <div class="stage-controls">
-        <button id="treeUndo">↶ Undo</button>
-        <button id="treeClear">🗑 Clear</button>
-        <button id="treeDone" class="primary">Done →</button>
-      </div>
+  <main id="app" class="app hidden">
+    <div class="progress-wrap">
+      <div id="progress" class="progress"><i></i></div>
+      <span id="scene-label">A CHRISTMAS STORY</span>
     </div>
-  </div>
-</section>
 
-<!-- ===== SCENE 4 — SNOWMAN ===== -->
-<section class="scene" id="scene4">
-  <div class="decorate-wrap">
-    <aside class="palette" id="snowPalette">
-      <h3>❄️ Snow Style</h3>
-      <div class="tree-types" id="snowTypes">
-        <button data-snowtype="classic" class="tt-btn active">3-Ball</button>
-        <button data-snowtype="slim" class="tt-btn">2-Ball</button>
-        <button data-snowtype="tall" class="tt-btn">4-Ball</button>
-      </div>
-      <div class="tree-types" id="snowTextures">
-        <button data-texture="soft" class="tt-btn active">Soft</button>
-        <button data-texture="icy" class="tt-btn">Icy</button>
-        <button data-texture="chunky" class="tt-btn">Chunky</button>
-      </div>
-      <h3>🎩 Hats</h3>
-      <div class="palette-grid" id="hatGrid"></div>
-      <h3>🧣 Scarves</h3>
-      <div class="palette-grid" id="scarfGrid"></div>
-      <h3>🧤 Gloves</h3>
-      <div class="palette-grid" id="gloveGrid"></div>
-      <h3>👀 Face</h3>
-      <div class="palette-grid" id="faceGrid"></div>
-      <h3>🛠 Accessories</h3>
-      <div class="palette-grid" id="accGrid"></div>
-    </aside>
-    <div class="stage">
-      <div class="drop-area snowman-canvas" id="snowmanCanvas" data-type="snowman">
-        <svg class="snowman-svg" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid meet" id="snowmanSvg">
-          <circle class="ball ball-1" cx="150" cy="80" r="50"/>
-          <circle class="ball ball-2" cx="150" cy="200" r="80"/>
-          <circle class="ball ball-3" cx="150" cy="330" r="100"/>
-        </svg>
-      </div>
-      <div class="stage-controls">
-        <button id="snowUndo">↶ Undo</button>
-        <button id="snowClear">🗑 Clear</button>
-        <button id="snowDone" class="primary">Finish →</button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== SCENE 5a — ANTARCTIC ===== -->
-<section class="scene" id="scene5a">
-  <div class="antarctic">
-    <div class="sky-grad"></div>
-    <div class="aurora"></div>
-    <div class="moon"></div>
-    <div class="icebergs"></div>
-    <div class="ground"></div>
-    <div class="santa-flight" id="santaFlight">
-      <svg viewBox="0 0 420 200" class="santa-svg">
-        <!-- Sparkle trail -->
-        <g class="trail">
-          <circle cx="40" cy="130" r="3" fill="#fff8b0" opacity="0.9"/>
-          <circle cx="60" cy="120" r="2" fill="#fff8b0" opacity="0.7"/>
-          <circle cx="80" cy="135" r="2.5" fill="#fff8b0" opacity="0.6"/>
-          <circle cx="100" cy="125" r="2" fill="#fff8b0" opacity="0.5"/>
-        </g>
-        <!-- Sleigh body -->
-        <g class="sleigh">
-          <path d="M240,140 Q250,100 310,100 L360,100 Q380,100 380,120 L380,140 Z" fill="#c0392b" stroke="#7a1f16" stroke-width="2"/>
-          <path d="M238,140 Q220,160 220,180 Q220,195 245,195 L385,195 Q395,195 395,180 L385,140" fill="none" stroke="#8b6914" stroke-width="5" stroke-linecap="round"/>
-          <rect x="245" y="95" width="90" height="10" fill="#f1c40f" rx="3"/>
-          <!-- Santa -->
-          <circle cx="300" cy="70" r="14" fill="#f5cba7"/>
-          <path d="M286,66 Q300,40 314,66 Z" fill="#e74c3c"/>
-          <circle cx="314" cy="66" r="4" fill="white"/>
-          <rect x="288" y="80" width="24" height="20" fill="#e74c3c" rx="3"/>
-          <rect x="288" y="80" width="24" height="5" fill="white"/>
-          <!-- Gift sack -->
-          <ellipse cx="335" cy="105" rx="18" ry="14" fill="#8b4513"/>
-          <text x="335" y="110" text-anchor="middle" font-size="14" fill="#f1c40f">★</text>
-        </g>
-        <!-- Reindeer 1 -->
-        <g class="deer deer-1">
-          <ellipse cx="150" cy="125" rx="35" ry="20" fill="#8b5a2b"/>
-          <ellipse cx="120" cy="115" rx="18" ry="14" fill="#8b5a2b"/>
-          <path d="M110,105 Q105,90 112,85 M120,105 Q118,88 126,84" stroke="#654321" stroke-width="3" fill="none"/>
-          <circle cx="112" cy="112" r="2" fill="#000"/>
-          <path d="M155,140 L150,170 M180,140 L185,170 M140,140 L135,170 M165,140 L170,170" stroke="#8b5a2b" stroke-width="4" stroke-linecap="round"/>
-          <line x1="185" y1="110" x2="240" y2="115" stroke="#654321" stroke-width="2"/>
-        </g>
-        <!-- Reindeer 2 -->
-        <g class="deer deer-2">
-          <ellipse cx="200" cy="118" rx="32" ry="18" fill="#a0522d"/>
-          <ellipse cx="172" cy="108" rx="16" ry="12" fill="#a0522d"/>
-          <path d="M164,98 Q160,84 166,80 M172,98 Q170,82 178,78" stroke="#654321" stroke-width="3" fill="none"/>
-          <circle cx="166" cy="105" r="2" fill="#000"/>
-          <path d="M205,132 L200,158 M228,132 L232,158 M192,132 L188,158 M215,132 L218,158" stroke="#a0522d" stroke-width="4" stroke-linecap="round"/>
-          <line x1="228" y1="105" x2="240" y2="115" stroke="#654321" stroke-width="2"/>
-        </g>
-      </svg>
-    </div>
-    <div class="santa-caption" id="santaCaption">
-      <span id="santaGreeting">Ho Ho Ho! Merry Christmas!</span>
-    </div>
-  </div>
-</section>
-
-<!-- ===== SCENE 5b — ZOOMED COMPOSITION ===== -->
-<section class="scene" id="scene5b">
-  <div class="composition">
-    <div class="comp-tree drop-area view-only" id="compTree" data-type="view">
-      <svg class="tree-svg" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid meet">
-        <polygon points="200,20 300,180 100,180"/>
-        <polygon points="200,100 340,300 60,300"/>
-        <polygon points="200,180 380,420 20,420"/>
-        <rect class="trunk" x="180" y="420" width="40" height="60"/>
-      </svg>
-    </div>
-    <div class="comp-snowman drop-area view-only" id="compSnowman" data-type="view">
-      <svg class="snowman-svg" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid meet">
-        <circle class="ball ball-1" cx="150" cy="80" r="50"/>
-        <circle class="ball ball-2" cx="150" cy="200" r="80"/>
-        <circle class="ball ball-3" cx="150" cy="330" r="100"/>
-      </svg>
-      <div class="thumbs-up" id="thumbsUp">👍</div>
-    </div>
-    <div class="comp-gift" id="compGift">
-      <div class="comp-gift-box">
-        <div class="comp-ribbon-v"></div>
-        <div class="comp-ribbon-h"></div>
-      </div>
-    </div>
-    <div class="comp-caption" id="compCaption">You did it! Now open your gift.</div>
-  </div>
-</section>
-
-<!-- ===== SCENE 6 — GIFT UNWRAP ===== -->
-<section class="scene" id="scene6">
-  <div class="gift-stage">
-    <h2 class="gift-title">Your Gift</h2>
-    <div class="main-gift" id="mainGift">
-      <div class="gift-lid" id="giftLid">
-        <div class="lid-ribbon-v"></div>
-        <div class="lid-ribbon-h"></div>
-        <div class="lid-bow"></div>
-      </div>
-      <div class="gift-body">
-        <div class="body-ribbon-v"></div>
-      </div>
-      <div class="gift-reveal" id="giftReveal"></div>
-    </div>
-    <p class="gift-hint" id="mainHint">Click or drag the ribbon to open</p>
-
-    <div class="dev-gift-section" id="devGiftSection" style="display:none">
-      <h3>🎁 A Gift from the Developers</h3>
-      <div class="cube-wrap" id="cubeWrap">
-        <div class="gift-cube" id="giftCube">
-          <div class="face top"></div>
-          <div class="face bottom"></div>
-          <div class="face front"></div>
-          <div class="face back"></div>
-          <div class="face left"></div>
-          <div class="face right"></div>
+    <section class="scene active" id="scene-name">
+      <div class="scene-center">
+        <div class="glass-card">
+          <div class="ornament">❄</div>
+          <p class="eyebrow">FIRST, LET'S GET ACQUAINTED</p>
+          <h2>What should Santa<br>call you?</h2>
+          <input id="name-input" class="text-input" maxlength="22" autocomplete="given-name" placeholder="Your name…">
+          <button id="name-submit" class="primary">Enter <span>→</span></button>
+          <p class="tiny muted">A name makes the magic feel a little closer.</p>
         </div>
-        <div class="cube-ribbon" id="cubeRibbon">➜ Slide me ➜</div>
-        <div class="cube-reveal" id="cubeReveal"></div>
       </div>
-      <p class="gift-hint">Slide the ribbon to unwrap</p>
-    </div>
-  </div>
-</section>
+    </section>
 
-<!-- ===== SCENE R — RITIKA LOG ===== -->
-<section class="scene" id="sceneR">
-  <div class="ritika-panel">
-    <h2>📖 Designs & Wishes Log</h2>
-    <p class="ritika-sub">Everyone who visited before you</p>
-    <div class="log-list" id="logList"></div>
-    <button id="ritikaContinue" class="primary">Continue →</button>
-  </div>
-</section>
+    <section class="scene" id="scene-gift">
+      <div class="living-room">
+        <div class="window-glow"></div>
+        <div class="room-tree">
+          <div class="tree-star">✦</div>
+          <div class="tree-shape"></div>
+          <div class="tree-trunk"></div>
+        </div>
+        <div class="fire-glow"></div>
+        <div class="rug"></div>
+        <div class="gift-stage">
+          <div id="name-gift" class="gift premium-gift" role="button" tabindex="0" aria-label="A gift for you">
+            <div class="gift-lid"></div>
+            <div class="gift-body">
+              <div class="ribbon-v"></div>
+              <div class="ribbon-h"></div>
+            </div>
+            <div class="bow"><i></i><i></i><b></b><em></em><em></em></div>
+            <div class="tag-string"></div>
+            <div class="wish-tag"><span id="tag-name">You</span></div>
+          </div>
+          <div id="gift-bubble" class="speech-bubble">Not yet! ✨</div>
+        </div>
+      </div>
+      <div class="scene-caption">
+        <p class="eyebrow">A LITTLE SOMETHING IS WAITING</p>
+        <h2>Made just for <em id="gift-name-caption">you</em>.</h2>
+        <p>Some surprises are worth waiting for.</p>
+      </div>
+    </section>
 
-<script src="js/audio.js"></script>
-<script src="js/app.js"></script>
+    <section class="scene purple-scene" id="scene-wish">
+      <div class="scroll-paper">
+        <div class="scroll-roll top"></div>
+        <div class="paper-content">
+          <p class="eyebrow">A LETTER TO THE NORTH POLE</p>
+          <h2>Wish for something<br>from Santa…</h2>
+          <textarea id="wish-input" maxlength="180" placeholder="Dear Santa, this Christmas I wish for…"></textarea>
+          <div class="calligraphy-preview" id="wish-preview">Your wish will appear here…</div>
+          <button id="wish-send" class="primary">Send to Santa ✨</button>
+          <p id="wish-status" class="tiny muted">Your wish is safe with Santa.</p>
+        </div>
+        <div class="scroll-roll bottom"></div>
+        <div class="paper-ribbon"></div>
+      </div>
+    </section>
+
+    <section class="scene workshop-scene" id="scene-tree">
+      <div class="scene-heading">
+        <p class="eyebrow">GAME 01 · THE WORKSHOP</p>
+        <h2>Light up the <em>Christmas tree</em></h2>
+        <p>Choose an ornament, then place it on a glowing spot.</p>
+      </div>
+      <div class="decorate-layout">
+        <div class="tree-wrap">
+          <div id="christmas-tree" class="christmas-tree">
+            <div class="tree-topper" data-zone="top">✧</div>
+            <div class="tree-layer layer1"></div>
+            <div class="tree-layer layer2"></div>
+            <div class="tree-layer layer3"></div>
+            <div class="tree-trunk"></div>
+            <div id="tree-zones" class="tree-zones"></div>
+            <div id="tree-decor" class="tree-decor"></div>
+          </div>
+        </div>
+        <div class="palette-panel">
+          <div class="palette-title">ORNAMENT PALETTE <span id="tree-count">0 placed</span></div>
+          <div id="tree-palette" class="palette-grid"></div>
+          <div class="palette-tools">
+            <button id="tree-undo" class="soft-btn">↶ Undo</button>
+            <button id="tree-clear" class="soft-btn">Clear</button>
+            <button id="tree-done" class="primary small">Done ✓</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene workshop-scene" id="scene-snowman">
+      <div class="scene-heading">
+        <p class="eyebrow">GAME 02 · SNOWMAN STUDIO</p>
+        <h2>Give Frosty a little <em>personality</em></h2>
+        <p>Pick a colour, then drag each piece to its dotted outline.</p>
+      </div>
+      <div class="decorate-layout snow-layout">
+        <div class="snowman-wrap">
+          <div id="snowman" class="snowman">
+            <svg class="twig-arms" viewBox="0 0 320 330" aria-hidden="true">
+              <path d="M105 165 Q78 148 57 122 Q48 110 36 112 M57 122 L55 96 M57 122 L34 132 M215 165 Q242 148 263 122 Q272 110 284 112 M263 122 L265 96 M263 122 L286 132"/>
+            </svg>
+            <div class="snowball bottom-ball"></div>
+            <div class="snowball middle-ball"></div>
+            <div class="snowball head-ball">
+              <span class="eye e1"></span>
+              <span class="eye e2"></span>
+              <span class="nose"></span>
+              <span class="smile"></span>
+            </div>
+            <div class="snow-accessories" id="snow-accessories"></div>
+            <div id="snow-zones" class="snow-zones"></div>
+          </div>
+        </div>
+        <div class="palette-panel">
+          <div class="palette-title">FROSTY'S ACCESSORIES <span id="snow-count">0 placed</span></div>
+          <div class="color-row" id="snow-colors"></div>
+          <div id="snow-palette" class="palette-grid"></div>
+          <div class="palette-tools">
+            <button id="snow-undo" class="soft-btn">↶ Undo</button>
+            <button id="snow-clear" class="soft-btn">Clear</button>
+            <button id="snow-done" class="primary small">Done ✓</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene antarctic" id="scene-antarctic">
+      <div class="aurora"></div>
+      <div class="moon"></div>
+      <div class="iceberg ib1"></div>
+      <div class="iceberg ib2"></div>
+      <div class="snow-ground"></div>
+      <div id="santa-fly" class="santa-fly">🦌 🦌　🛷🎅</div>
+      <div class="final-caption">
+        <p class="eyebrow">FROM THE NORTH POLE</p>
+        <h2 id="ho-caption">Ho Ho Ho! Merry Christmas, <em class="user-name">friend</em>!</h2>
+        <p>Even the stars are celebrating you tonight.</p>
+      </div>
+    </section>
+
+    <section class="scene composition" id="scene-composition">
+      <div class="composition-stars">✦　✧　✦</div>
+      <div class="mini-tree">🎄</div>
+      <div class="mini-snowman">☃️</div>
+      <div class="mini-gift">🎁</div>
+      <p class="eyebrow">A MOMENT TO REMEMBER</p>
+      <h2>You did it, <em class="user-name">friend</em>.</h2>
+      <p>Now it's time to open your gift.</p>
+      <div class="sparkle-row">✧ ✦ ✧ ✦ ✧</div>
+    </section>
+
+    <section class="scene unwrap-scene" id="scene-unwrap">
+      <p class="eyebrow">A GIFT WITH YOUR NAME ON IT</p>
+      <h2>One last little <em>surprise</em>…</h2>
+      <div class="unwrap-wrap">
+        <button id="unwrap-gift" class="unwrap-gift" aria-label="Open your present">
+          <span class="unwrap-bow">🎀</span>
+          <span class="unwrap-lid"></span>
+          <span class="unwrap-box">🎁</span>
+        </button>
+        <div id="reward" class="reward-card hidden">
+          <div class="reward-icon" id="reward-icon">✨</div>
+          <h3 id="reward-title">A Christmas wish</h3>
+          <p id="reward-text"></p>
+        </div>
+      </div>
+      <p class="tiny muted">Tap the lid to unwrap your surprise.</p>
+    </section>
+
+    <section class="scene factory-game" id="scene-pack">
+      <div class="scene-heading">
+        <p class="eyebrow">SANTA'S DELIVERY CHALLENGE · STAGE A</p>
+        <h2>Pack a present for <em id="kid-name">Emma</em></h2>
+        <p id="kid-details">A special delivery is waiting.</p>
+      </div>
+      <div class="packing-card">
+        <div class="kid-avatar" id="kid-avatar">😊</div>
+        <div class="packing-task">
+          <span class="task-step" id="task-step">STEP 1 OF 8</span>
+          <h3 id="task-title">Pick the right present</h3>
+          <p id="task-desc">Choose the item that matches the child's wish.</p>
+          <div id="task-options" class="task-options"></div>
+          <div id="task-feedback" class="task-feedback" aria-live="polite"></div>
+        </div>
+      </div>
+      <div class="santa-watcher">🎅<span id="santa-speech">Let's get these presents ready!</span></div>
+    </section>
+
+    <section class="scene map-scene" id="scene-map">
+      <div class="scene-heading">
+        <p class="eyebrow">STAGE B · THREE SPECIAL STOPS</p>
+        <h2>Santa's <em>delivery map</em></h2>
+        <p>Choose a glowing stop to deliver the next present.</p>
+      </div>
+      <div class="map-board">
+        <svg viewBox="0 0 600 360" class="us-map" role="img" aria-label="Stylized map of the United States">
+          <path d="M64 70 L120 48 175 56 224 42 277 56 325 43 365 58 415 54 464 74 513 83 532 119 515 151 531 185 500 211 480 250 446 267 420 302 377 295 345 318 305 300 270 315 236 290 202 300 175 275 143 282 112 247 92 215 69 197 81 164 54 133Z" fill="#112c56" stroke="#4e9bd1" stroke-width="3"/>
+          <g stroke="#3774a7" stroke-width="1.5" fill="none">
+            <path d="M120 50L112 247M175 56L175 275M224 42L202 300M277 56L270 315M325 43L305 300M365 58L345 318M415 54L420 302M464 74L446 267M80 164L515 151M92 215L500 211"/>
+          </g>
+          <g class="network">
+            <path d="M155 150L275 130L390 170L470 110M275 130L345 245L470 110M155 150L345 245"/>
+          </g>
+        </svg>
+        <div id="map-markers" class="map-markers"></div>
+      </div>
+      <div id="delivery-card" class="delivery-card hidden"></div>
+      <div class="map-note">✦ The North Pole delivery network is online</div>
+    </section>
+
+    <section class="scene story-scene" id="scene-rooftop">
+      <div class="night-moon"></div>
+      <div class="roof-house">
+        <div class="chimney">▥</div>
+        <div class="roof"></div>
+        <div class="house-front">
+          <div class="house-window"></div>
+          <div class="house-door"></div>
+        </div>
+      </div>
+      <div class="story-santa">🎅</div>
+      <div class="story-card">
+        <p class="eyebrow">NORTH POLE DELIVERY</p>
+        <h2 id="roof-title">A rooftop mystery</h2>
+        <p id="roof-copy">Santa needs a little help finding the right present.</p>
+        <div id="roof-options" class="task-options"></div>
+        <div id="roof-feedback" class="task-feedback"></div>
+      </div>
+    </section>
+
+    <section class="scene final-scene" id="scene-final">
+      <div class="final-moon"></div>
+      <div class="final-tree">🎄</div>
+      <div class="final-snowman">☃️</div>
+      <div class="final-gift">
+        <div class="final-gift-name" id="final-tag">Friend</div>
+        <div class="final-ribbon"></div>
+      </div>
+      <div class="final-message">
+        <p class="eyebrow">A NOTE FROM THE NORTH POLE</p>
+        <h2>You are a part of the <em>magic</em>.</h2>
+        <p>You were a wonderful helper to Santa today. He left something for you. 🎁</p>
+        <div id="final-letter" class="final-letter hidden"></div>
+        <button id="leave-btn" class="primary hidden">Leave with a Goodbye 🎅</button>
+      </div>
+    </section>
+
+    <section class="scene goodbye-scene" id="scene-goodbye">
+      <div class="goodbye-content">
+        <div class="goodbye-stars">✦ ✧ ✦ ✧ ✦</div>
+        <div class="goodbye-icon">🎄</div>
+        <h1>Merry Christmas,<br><em class="user-name">friend</em>!</h1>
+        <p>See you next year.</p>
+        <div class="credits">Made with ❤️ by the Christmas developers<br><span>☃️　🎄　☃️</span></div>
+        <button id="restart-btn" class="primary">🎁 Start Over</button>
+      </div>
+    </section>
+
+    <section class="scene log-scene" id="scene-log">
+      <div class="scene-heading">
+        <p class="eyebrow">THE NORTH POLE ARCHIVES</p>
+        <h2>Ritika's <em>Wish Log</em></h2>
+        <p>Wishes saved on this device.</p>
+      </div>
+      <div id="wish-log-list" class="log-list"></div>
+      <button id="log-close" class="soft-btn">← Back to story</button>
+    </section>
+
+    <nav class="scene-nav" id="scene-nav">
+      <button id="prev-btn" class="nav-btn prev">← Previous</button>
+      <span id="nav-hint" class="nav-hint">Complete this moment to continue</span>
+      <button id="next-btn" class="nav-btn next" disabled>Next →</button>
+    </nav>
+  </main>
+
+  <button id="debug-toggle" class="debug-toggle" title="Debug audio (Shift+D)">⌁</button>
+  <aside id="debug-panel" class="debug-panel hidden">
+    <div class="debug-head">AUDIO DEBUG <button id="debug-close">×</button></div>
+    <div id="debug-log"></div>
+  </aside>
+
+  <div id="transition-overlay" class="transition-overlay"></div>
+
+  <script src="js/audio.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
