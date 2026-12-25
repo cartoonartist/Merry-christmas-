@@ -52,7 +52,7 @@ if(k=='rain')for(let i=0;i<90;i++)add('fall',['⭐','🍬'][i%2],`left:${Math.ra
 const ready=()=>N.disabled=false;
 function go(i,t){timers.forEach(clearTimeout);timers=[];if(t)fx(t);const run=()=>{cur=i;N.hidden=i==0||i>=8;P.hidden=i<2||i>=8;N.disabled=true;S.innerHTML='';S.style.animation='none';S.offsetWidth;S.style.animation='';S.style.background=i==2?'radial-gradient(#3a0f5c 50%,#000)':'';scenes[i]();save('xmas_state',{...G,stage:i})};t?later(run,t=='iris'?850:500):run()}
 P.onclick=()=>go(cur-1);N.onclick=()=>go(cur+1,cur==1?'rain':'iris');
-const gift=()=>`<div class="gift" id="g"><b><img src="gift.png" width="60" alt=""></b><span class="sc">${esc(G.name)}</span></div>`;
+const gift=()=>`<div class="gift" id="g"><b><img src="assets/images/gift.png" width="60" alt=""></b><span class="sc">${esc(G.name)}</span></div>`;
 function drag(el,drop){el.onpointerdown=e=>{e.preventDefault();const g=el.cloneNode(true),x=e.clientX,y=e.clientY;g.style.cssText+=';position:fixed;z-index:8;pointer-events:none;background:none';const mv=v=>{g.style.left=v.clientX-28+'px';g.style.top=v.clientY-28+'px'};mv(e);document.body.append(g);const end=v=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',end);removeEventListener('pointercancel',end);g.remove();if(v.type=='pointerup')drop(v.clientX,v.clientY,Math.hypot(v.clientX-x,v.clientY-y)<8)};addEventListener('pointermove',mv);addEventListener('pointerup',end);addEventListener('pointercancel',end)}}
 const C=(x,y,r,f,a='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${a}/>`,path=(d,f,a='')=>`<path d="${d}" fill="${f}" ${a}/>`,sh='style="filter:drop-shadow(2px 3px 2px #0007)"';
 const art={bauble:(x,y,c)=>C(x,y,11,c,sh)+C(x-4,y-4,3,'#fff9'),light:(x,y,c)=>C(x,y,5,c,`style="filter:drop-shadow(0 0 6px ${c})"`),top:(x,y,c)=>`<text x="${x}" y="${y+10}" font-size="32" text-anchor="middle">${c}</text>`,garland:(x,y,c)=>path(`M${x-30} ${y}q30 20 60 0`,'none',`stroke="${c}" stroke-width="7" stroke-linecap="round" ${sh}`),
@@ -113,13 +113,13 @@ go(0);
 .med{max-width:100%;max-height:40vh}#dv{width:min(96vw,420px);flex:none;border-radius:14px}</style>
 <script>
 const B={},live=new Set;let tk=0;
-const names='bgm pop magic-chime whoosh star-sparkle unwrap cube_unwrap ribbon-slide default_reward yummy joke santa_jingle walk_on_snowy_rooftop walking_in_empty_hallway factory_ambience conveyor gears steam_hiss machine_press disco gym_ambience car_racing fire_crackel lift_open doorbell window_open gym_man_merry santa_merry_to santa_lets_go santa_keep_it santa_lift_window santa_now_what santa_found_it santa_maybe_not santa_ho-ho-ho-ho santa_ho_ho santa_great_job santa_good santa_not_that_one santa_excellent bulb__flicker'.split(' ');
+const names='bgm pop magic-chime whoosh star-sparkle unwrap cube_unwrap ribbon-slide default_reward yummy joke santa_jingle bob suar deepak_kalap walk_on_snowy_rooftop walking_in_empty_hallway factory_ambience conveyor gears steam_hiss machine_press disco gym_ambience car_racing fire_crackel lift_open doorbell window_open gym_man_merry santa_merry_to santa_lets_go santa_keep_it santa_lift_window santa_now_what santa_found_it santa_maybe_not santa_ho-ho-ho-ho santa_ho_ho santa_great_job santa_good santa_not_that_one santa_excellent bulb__flicker'.split(' ');
 function play(n,v=1,loop=false,pan=0){const h={v,pan};if(!ac)return h;const s=ac.createBufferSource(),g=ac.createGain(),p=ac.createStereoPanner?ac.createStereoPanner():ac.createGain(),f=ac.createBiquadFilter();f.frequency.value=20000;g.gain.value=v;if(p.pan)p.pan.value=pan;s.loop=loop;s.connect(f).connect(g).connect(p).connect(out);
 h.set=(v,pan,clear=1)=>{g.gain.setTargetAtTime(v,ac.currentTime,.1);if(p.pan&&pan!=null)p.pan.value=pan;f.frequency.value=700+19000*clear};h.stop=()=>{h.dead=1;try{s.stop()}catch(e){}live.delete(h)};
 B[n].then(b=>{if(b&&!h.dead){s.buffer=b;s.start()}});if(loop)live.add(h);return h}
 tone=()=>{};
 Object.assign(sfx,{pop:()=>play('pop'),chime:()=>play('magic-chime'),whoosh:()=>play('whoosh'),ho:()=>{},no:()=>play(cur==7?'santa_not_that_one':'santa_maybe_not')});
-$('#go').onclick=()=>{start();names.forEach(n=>B[n]=fetch(''+n+'.mp3').then(r=>r.arrayBuffer()).then(b=>ac.decodeAudioData(b)).catch(e=>console.warn(n,e)));bgm=play('bgm',.35,true);live.delete(bgm)};
+$('#go').onclick=()=>{start();names.forEach(n=>B[n]=fetch('assets/audio/'+n+'.mp3').then(r=>r.arrayBuffer()).then(b=>ac.decodeAudioData(b)).catch(e=>console.warn(n,e)));bgm=play('bgm',.35,true);live.delete(bgm)};
 let bgm,mach=[];
 const gear=(x,y,r)=>`<g class="spin"><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#c9a45c" stroke-width="12" stroke-dasharray="10 6"/><path d="M${x-r} ${y}h${2*r}M${x} ${y-r}v${2*r}" stroke="#c9a45c" stroke-width="5"/></g>`;
 function factory(){const e=document.createElement('div');e.innerHTML=`<svg id="bg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet">${gear(340,70,35)}${gear(290,108,22)}<path d="M20 0v90h60v30" stroke="#789" stroke-width="14" fill="none"/><circle class="puff" cx="80" cy="140" r="18" fill="#fff"/><rect x="170" y="0" width="16" height="130" fill="#789"/><rect class="pr" x="150" y="125" width="56" height="40" fill="#c0392b"/><g class="belt">${[-100,0,100,200,300].map(x=>`<rect x="${x+25}" y="210" width="44" height="38" fill="#c8843c"/><path d="M${x+47} 210v38" stroke="#fd0" stroke-width="7"/>`).join('')}</g><rect y="248" width="400" height="22" fill="#445"/>${[30,110,190,270,350].map(x=>gear(x,272,10)).join('')}</svg>`;S.prepend(e.firstChild);
@@ -127,8 +127,9 @@ play('factory_ambience',.3,true);mach=[[.2,play('conveyor',.2,true,-.6)],[.85,pl
 const beat=(n,ms,v,pan)=>timers.push(setInterval(()=>play(n,v,false,pan),ms));beat('steam_hiss',4000,.3,-.6);beat('machine_press',3000,.25,0)}
 addEventListener('pointermove',e=>mach.forEach(([x,h])=>h.set&&h.set(.15+.4*Math.max(0,1-Math.abs(e.clientX/innerWidth-x)*2))));
 const go0=go;go=(i,t)=>{document.querySelectorAll('.snow').forEach(e=>e.hidden=false);tk++;live.forEach(h=>h.stop());mach=[];timers.forEach(clearInterval);go0(i,t);const k=tk;setTimeout(()=>{if(k!=tk)return;if([3,4,7].includes(i))factory();if(i==5){const j=play('santa_jingle',.8,true,.8);setTimeout(()=>k==tk&&play('santa_ho-ho-ho-ho'),2500);setTimeout(()=>j.stop&&j.stop(),9000)}},t?900:0)};
-const img=n=>`<img class="med" alt="" src="${n}.png">`,vid=n=>`<video class="med" data-v playsinline autoplay src="${n}.mp4"></video>`,snd=(n,h)=>`<div data-s="${n}">${h}</div>`;
-const gifts=[vid('joke'),snd('yummy','<b style="font-size:90px">🍨</b>'),vid('suar'),snd('magic-chime',img('neet')),snd('joke',img('jhonny')),img('deepak_kalaal')+vid('deepak_kalap'),img('bob')+vid('bob')];special.forEach((s,i)=>s[1]=gifts[i]);
+const img=n=>`<img class="med" alt="" src="assets/images/${n}.png">`,vid=n=>`<video class="med" data-v playsinline autoplay src="assets/videos/${n}.mp4"></video>`,snd=(n,h)=>`<div data-s="${n}">${h}</div>`;
+const big=t=>`<b style="font-size:80px">${t}</b>`;
+const gifts=[snd('joke',big('🖕')),snd('yummy',big('🍨')),snd('suar',big('🐷')+'<br>tiki tiki tum tum'),snd('magic-chime',img('neet')),snd('joke',img('jhonny')),snd('deepak_kalap',img('deepak_kalaal')),snd('bob',img('bob'))];special.forEach((s,i)=>s[1]=gifts[i]);
 const voice={'Good!':'santa_good','Excellent!':'santa_excellent','Great job!':'santa_great_job','Ho ho ho!':'santa_ho_ho'};let last='';
 new MutationObserver(()=>{const t=($('#say')?.textContent||'')+'|'+($('#q')?.textContent||'');if(t!=last){last=t;const[a,q]=t.split('|');if(voice[a])play(voice[a]);if(q.startsWith('Fold'))play('cube_unwrap')}
 S.querySelectorAll('[data-s],[data-v]').forEach(e=>{if(e.done)return;e.done=1;if(e.dataset.s)play(e.dataset.s);else{e.muted=muted;bgm&&bgm.set&&bgm.set(.05);e.onended=()=>bgm.set(.35);e.play().catch(()=>e.controls=true)}});
@@ -237,7 +238,7 @@ size(big,small);setTimeout(()=>{then();play('whoosh');size(small,big);setTimeout
 </script>
 <script>
 function init(){if(ac)return;ac=new(window.AudioContext||window.webkitAudioContext);out=ac.createGain();out.gain.value=muted?0:1;out.connect(ac.destination);
-names.forEach(n=>B[n]=fetch(''+n+'.mp3').then(r=>r.arrayBuffer()).then(b=>ac.decodeAudioData(b)).catch(e=>console.warn(n,e)));bgm=play('bgm',.45,true);live.delete(bgm)}
+names.forEach(n=>B[n]=fetch('assets/audio/'+n+'.mp3').then(r=>r.arrayBuffer()).then(b=>ac.decodeAudioData(b)).catch(e=>console.warn(n,e)));bgm=play('bgm',.45,true);live.delete(bgm)}
 try{init()}catch(e){console.warn(e)}
 ['pointerdown','touchend','click','keydown'].forEach(t=>addEventListener(t,()=>{init();ac.state!='running'&&ac.resume()},true));
 if(cur==0){S.insertAdjacentHTML('beforeend','<small>🎵 Tap anywhere to hear the tune</small>');$('#go').onclick=()=>{init();ac.resume();go(1)}}
