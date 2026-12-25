@@ -281,4 +281,9 @@ let all=[],shared=false;try{const db=await cap('db');if(db){const q=await db.col
 if(!all.length)all=load('wishLog',[]).concat(shared?[]:load('christmasLog',[]));
 const el=$('#lg');if(!el)return;el.innerHTML=(all.sort((a,b)=>b.timestamp-a.timestamp).map(l=>`<p><b>${esc(String(l.name))}</b>: ${esc(String(l.wish))}<br><small>${new Date(l.timestamp).toLocaleString()}</small></p>`).join('')||'<p>No wishes yet.</p>')+(shared?'':'<small>Showing this device only.</small>')}
 </script>
+<script>
+setTimeout(async()=>{const r=await Promise.all(names.map(async n=>[n,await B[n]])),miss=r.filter(x=>!x[1]).map(x=>x[0]+'.mp3');if(!miss.length)return;
+const d=document.createElement('div');d.style.cssText='position:fixed;left:8px;right:8px;top:56px;z-index:40;background:#fff;color:#900;padding:10px;border-radius:10px;font-size:13px;max-height:40vh;overflow:auto';
+d.textContent=location.protocol=='file:'?'Sound cannot load when index.html is opened as a file. Open your github.io link instead.':miss.length+' sounds not found in assets/audio/: '+miss.join(', ');d.onclick=()=>d.remove();document.body.append(d)},3000);
+</script>
 </body></html>
