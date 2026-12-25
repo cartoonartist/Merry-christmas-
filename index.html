@@ -238,8 +238,8 @@ size(big,small);setTimeout(()=>{then();play('whoosh');size(small,big);setTimeout
 </script>
 <script>
 const DIRS=['assets/audio/','','assets/','audio/','a/','assets/Audio/','Assets/audio/','Assets/Audio/'];let hit='';
-async function find(n){for(const d of [hit,...DIRS])try{const r=await fetch(d+n+'.mp3');if(!r.ok)continue;const b=await ac.decodeAudioData(await r.arrayBuffer());hit=d;return b}catch(e){console.warn(d+n,e)}}
-addEventListener('error',e=>{const t=e.target;if(t.tagName!='IMG')return;const f=t.getAttribute('src').split('/').pop(),i=+t.dataset.t||0,d=['','assets/','images/','a/','assets/Images/'];if(i<d.length){t.dataset.t=i+1;t.src=d[i]+f}},true);
+async function find(n){for(const d of [hit,...DIRS])for(const x of ['.mp3',''])try{const r=await fetch(d+n+x);if(!r.ok)continue;const b=await ac.decodeAudioData(await r.arrayBuffer());hit=d;return b}catch(e){console.warn(d+n,e)}}
+addEventListener('error',e=>{const t=e.target;if(t.tagName!='IMG')return;if(t.getAttribute('src').endsWith('gift.png')&&!t.dataset.g){t.dataset.g=1;t.src='assets/images/favicon.png';return}const f=t.getAttribute('src').split('/').pop(),i=+t.dataset.t||0,d=['','assets/','images/','a/','assets/Images/'];if(i<d.length){t.dataset.t=i+1;t.src=d[i]+f}},true);
 function init(){if(ac)return;ac=new(window.AudioContext||window.webkitAudioContext);out=ac.createGain();out.gain.value=muted?0:1;out.connect(ac.destination);
 names.forEach(n=>B[n]=find(n));bgm=play('bgm',.45,true);live.delete(bgm)}
 try{init()}catch(e){console.warn(e)}
